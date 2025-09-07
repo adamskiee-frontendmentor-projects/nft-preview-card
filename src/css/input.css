@@ -52,8 +52,11 @@
     .c-card__content {
         @apply flex flex-col gap-4 py-4 border-b-blue-800 border-b
     }
+    .c-card__l-image-container {
+        @apply relative w-full cursor-pointer 
+    }
     .c-card__img {
-        @apply rounded-xl cursor-pointer 
+        @apply rounded-xl 
     }
     .c-card__title {
         @apply text-white font-bold desktop:~text-2xl cursor-pointer
@@ -76,9 +79,16 @@
     .c-card__profile-name {
         @apply text-white cursor-pointer
     }
-    .c-card__l-image-container {
-        @apply relative w-full
+}
+
+@layer utilities {
+    .c-card__title:hover,
+    .c-card__profile-name:hover,
+    .c-card__title:focus,
+    .c-card__profile-name:focus {
+        @apply text-cyan-400
     }
+
     .overlay {
         @apply absolute h-full w-full bg-cyan-400 top-0 left-0 right-0 bottom-0 opacity-50 rounded-xl
     }
@@ -92,16 +102,7 @@
     .view-icon, .overlay {
         @apply hidden
     }
-}
 
-@layer utilities {
-    .c-card__title:hover,
-    .c-card__profile-name:hover,
-    .c-card__title:focus,
-    .c-card__profile-name:focus {
-        @apply text-cyan-400
-    }
-    
     .c-card__l-image-container:hover .overlay,
     .c-card__l-image-container:hover .view-icon {
         @apply block
