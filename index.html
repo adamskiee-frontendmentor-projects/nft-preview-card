@@ -4,30 +4,37 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
 
-  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./build/images/favicon-32x32.png">
   
   <title>Frontend Mentor | NFT preview card component</title>
-
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-  <style>
-    .attribution { font-size: 11px; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-  </style>
+  <link rel="stylesheet" href="./build/css/style.css">
 </head>
 <body>
-
-  Equilibrium #3429
-
-  Our Equilibrium collection promotes balance and calm.
-
-  0.041 ETH
-  3 days left
-  
-  Creation of Jules Wyvern
-
-  <div class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
-  </div>
+  <main class="c-card">
+    <div class="c-card__l-image-container">
+      <img src="./build/images/image-equilibrium.jpg" alt="" class="c-card__img" id="js-c-card__img">
+      <div class="overlay"></div>
+      <img src="./build/images/icon-view.svg" alt="" class="view-icon">
+    </div>
+    <div class="c-card__content">
+      <h1 class="c-card__title">Equilibrium #3429</h1>
+      <p class="c-card__description">Our Equilibrium collection promotes balance and calm.</p>
+      <div class="c-card__l-amount">
+        <img src="./build/images/icon-ethereum.svg" alt="">
+        <span class="c-card__amount">
+          0.041 ETH
+        </span>
+        <img src="./build/images/icon-clock.svg" alt="">
+        <span class="c-card__duration">
+          3 days left
+        </span>
+      </div>
+    </div>
+    <div class="c-card__l-profile">
+      <img src="./build/images/image-avatar.png" alt="" class="c-card__profile-pic">
+      <p class="c-card__profile-description">Creation of <span class="c-card__profile-name">Jules Wyvern</span></p>
+    </div>
+  </main>
 </body>
+<script src="./src/js/main.js" defer></script>
 </html>

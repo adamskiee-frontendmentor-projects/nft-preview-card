@@ -3,21 +3,108 @@
 @tailwind utilities;
 
 @layer base {
-:root {
---blue-500: hsl(215, 51%, 70%);
---cyan-400: hsl(178, 100%, 50%);
---blue-950: hsl(217, 54%, 11%);
---blue-900: hsl(216, 50%, 16%);
---blue-800: hsl(215, 32%, 27%);
---white: hsl(0, 0%, 100%);
-}
-@fontface {
-url:"../fonts/Outfit-Bold.ttf" format("truetype");
-font-weight: 600
-font-display: swap
-font-style: normal
+    :root {
+        --blue-500: hsl(215, 51%, 70%);
+        --cyan-400: hsl(178, 100%, 50%);
+        --blue-950: hsl(217, 54%, 11%);
+        --blue-900: hsl(216, 50%, 16%);
+        --blue-800: hsl(215, 32%, 27%);
+        --white: hsl(0, 0%, 100%);
+    }
+
+    @font-face {
+        font-family: "Outfit";
+        src: url(../fonts/Outfit-VariableFont_wght.ttf) format("truetype");
+        font-weight: 600;
+        font-display: swap;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: "Outfit";
+        src: url(../fonts/Outfit-VariableFont_wght.ttf) format("truetype");
+        font-weight: 400;
+        font-display: swap;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: "Outfit";
+        src: url(../fonts/Outfit-VariableFont_wght.ttf) format("truetype");
+        font-weight: 300;
+        font-display: swap;
+        font-style: normal;
+    }
+    body {
+        @apply font-outfit bg-blue-950 min-h-screen flex justify-center items-center
+    }
+    p, span {
+        @apply text-lg text-blue-500
+    }
+    h1 {
+        @apply text-2xl
+    }
+}	
+
+@layer components {
+    .c-card {
+        @apply bg-blue-900  ~mobile/desktop:~max-w-[22.5rem]/[23.75rem] flex flex-col gap-4 p-6 rounded-2xl;
+        box-shadow: 0 30px 30px 10px hsl(216, 56%, 7%);
+    }
+    .c-card__content {
+        @apply flex flex-col gap-4 py-4 border-b-blue-800 border-b
+    }
+    .c-card__l-image-container {
+        @apply relative w-full cursor-pointer 
+    }
+    .c-card__img {
+        @apply rounded-xl 
+    }
+    .c-card__title {
+        @apply text-white font-bold desktop:~text-2xl cursor-pointer
+    }
+    .c-card__description {
+        @apply font-medium mobile/desktop:~text-lg/xl
+    }
+    .c-card__l-amount {
+        @apply grid grid-cols-[auto_1fr_auto_auto] gap-x-2 items-center 
+    }
+    .c-card__amount {
+        @apply font-bold text-cyan-400;
+    }
+    .c-card__l-profile {
+        @apply flex items-center gap-6
+    }
+    .c-card__profile-pic {
+        @apply h-9 w-9 border-2 border-white rounded-full
+    }
+    .c-card__profile-name {
+        @apply text-white cursor-pointer
+    }
 }
 
-	
-}	
+@layer utilities {
+    .c-card__title:hover,
+    .c-card__profile-name:hover,
+    .c-card__title:focus,
+    .c-card__profile-name:focus {
+        @apply text-cyan-400
+    }
+
+    .overlay {
+        @apply absolute h-full w-full bg-cyan-400 top-0 left-0 right-0 bottom-0 opacity-50 rounded-xl
+    }
+    .view-icon {
+        @apply absolute;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+    .view-icon, .overlay {
+        @apply hidden
+    }
+
+    .c-card__l-image-container:hover .overlay,
+    .c-card__l-image-container:hover .view-icon {
+        @apply block
+    }
 }

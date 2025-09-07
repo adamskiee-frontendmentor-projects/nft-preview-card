@@ -14,6 +14,12 @@ export default {
     extend: {
       screens: {
         ...screens,
+        mobile: "23.4375rem",
+        tablet: "48rem",
+        desktop: "90rem"
+      },
+      fontFamily: {
+        outfit: ["Outfit", "sans-serif"]
       },
       colors: {
         "blue-500": "var(--blue-500)",

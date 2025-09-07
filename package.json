@@ -13,7 +13,8 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "devDependencies": {
-    "tailwindcss": "^3.4.1"
+  "dependencies": {
+    "esbuild": "^0.25.9",
+    "fluid-tailwind": "^1.0.4"
   }
 }
